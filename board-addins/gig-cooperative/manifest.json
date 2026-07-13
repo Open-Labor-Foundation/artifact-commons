@@ -1,0 +1,37 @@
+{
+  "id": "gig-cooperative",
+  "version": "1.0.0",
+  "name": "Gig Worker Cooperative",
+  "description": "Configuration pack for platform-based gig worker delivery cooperatives.",
+  "author": "Open Labor Foundation",
+  "cb_min_version": "1.0.0",
+  "artifact_types": [
+    "service_catalog",
+    "member_interaction_protocol",
+    "earnings_distribution_model",
+    "dispute_resolution_protocol",
+    "onboarding_track",
+    "professional_review_manifest"
+  ],
+  "nav": {
+    "heading": "Cooperative",
+    "items": [
+      { "href": "/addins/gig-cooperative/service-catalog", "label": "Service Catalog" },
+      { "href": "/addins/gig-cooperative/member-protocol", "label": "How We Operate" },
+      { "href": "/addins/gig-cooperative/earnings",        "label": "Earnings Model" },
+      { "href": "/addins/gig-cooperative/disputes",        "label": "Disputes" },
+      { "href": "/addins/gig-cooperative/onboarding",      "label": "Member Onboarding" }
+    ]
+  },
+  "pages": [
+    { "route": "service-catalog", "component": "ServiceCatalogPage" },
+    { "route": "member-protocol", "component": "MemberProtocolPage" },
+    { "route": "earnings",        "component": "EarningsPage" },
+    { "route": "disputes",        "component": "DisputesPage" },
+    { "route": "onboarding",      "component": "MemberOnboardingPage" }
+  ],
+  "seeds": [
+    "seeds/seed_cgdc.py",
+    "seeds/seed_cgdc_ext.py"
+  ]
+}

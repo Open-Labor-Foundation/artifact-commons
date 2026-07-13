@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["org_id", "schema_version", "delivery_member_capabilities", "business_member_capabilities", "shared_visibility", "order_flow_stages", "handoff_protocol", "communication_channels", "advisory_notice"],
+  "properties": {
+    "org_id":         { "type": "string", "minLength": 1 },
+    "schema_version": { "type": "string" },
+    "delivery_member_capabilities":  { "type": "array", "items": { "type": "string" } },
+    "business_member_capabilities":  { "type": "array", "items": { "type": "string" } },
+    "shared_visibility":             { "type": "array", "items": { "type": "string" } },
+    "order_flow_stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stage_id", "name", "actor", "action"],
+        "properties": {
+          "stage_id":        { "type": "string" },
+          "name":            { "type": "string" },
+          "actor":           { "type": "string", "enum": ["consumer", "business_member", "platform", "delivery_member"] },
+          "action":          { "type": "string" },
+          "timeout_minutes": { "type": ["integer", "null"] },
+          "on_timeout":      { "type": ["string", "null"] }
+        }
+      }
+    },
+    "handoff_protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pickup_confirmation_required", "proof_of_delivery_required", "photo_required", "contactless_default", "id_verification_categories"],
+      "properties": {
+        "pickup_confirmation_required": { "type": "boolean" },
+        "proof_of_delivery_required":   { "type": "boolean" },
+        "photo_required":               { "type": "boolean" },
+        "contactless_default":          { "type": "boolean" },
+        "id_verification_categories":   { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "communication_channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["channel", "parties", "purpose"],
+        "properties": {
+          "channel": { "type": "string" },
+          "parties": { "type": "array", "items": { "type": "string" } },
+          "purpose": { "type": "string" }
+        }
+      }
+    },
+    "advisory_notice": { "type": "string", "minLength": 1 }
+  }
+}

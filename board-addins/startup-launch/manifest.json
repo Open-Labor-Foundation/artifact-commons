@@ -1,0 +1,29 @@
+{
+  "id": "startup-launch",
+  "version": "1.0.0",
+  "name": "Startup Launch",
+  "description": "Configuration pack for founder-stage companies using commons-board to run their early operations.",
+  "author": "Open Labor Foundation",
+  "cb_min_version": "1.0.0",
+  "artifact_types": [
+    "venture_profile",
+    "launch_plan",
+    "tooling_plan",
+    "financial_policy"
+  ],
+  "nav": {
+    "heading": "Venture",
+    "items": [
+      { "href": "/addins/startup-launch/venture-profile", "label": "Venture Profile" },
+      { "href": "/addins/startup-launch/launch-plan",     "label": "Launch Plan" },
+      { "href": "/addins/startup-launch/tooling",         "label": "Tooling" },
+      { "href": "/addins/startup-launch/financial-policy","label": "Financial Policy" }
+    ]
+  },
+  "pages": [
+    { "route": "venture-profile",  "component": "VentureProfilePage" },
+    { "route": "launch-plan",      "component": "LaunchPlanPage" },
+    { "route": "tooling",          "component": "ToolingPage" },
+    { "route": "financial-policy", "component": "FinancialPolicyPage" }
+  ]
+}

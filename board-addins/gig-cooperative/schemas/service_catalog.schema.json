@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["org_id", "schema_version", "service_verticals", "delivery_terms", "fee_structure", "advisory_notice"],
+  "properties": {
+    "org_id": { "type": "string", "minLength": 1 },
+    "schema_version": { "type": "string" },
+    "service_verticals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "description", "status"],
+        "properties": {
+          "id":          { "type": "string" },
+          "name":        { "type": "string" },
+          "description": { "type": "string" },
+          "status":      { "type": "string", "enum": ["active", "planned", "suspended"] },
+          "launch_date": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "delivery_terms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["service_radius_miles", "delivery_windows", "minimum_order_value"],
+      "properties": {
+        "service_radius_miles":           { "type": "number" },
+        "delivery_windows":               { "type": "array", "items": { "type": "string" } },
+        "excluded_zones":                 { "type": "array", "items": { "type": "string" } },
+        "minimum_order_value":            { "type": ["number", "null"] },
+        "average_delivery_time_minutes":  { "type": ["integer", "null"] }
+      }
+    },
+    "fee_structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["delivery_member_rate_pct", "business_member_rate_pct", "consumer_delivery_fee_range", "surge_multiplier_max", "fee_change_requires"],
+      "properties": {
+        "delivery_member_rate_pct":     { "type": "number" },
+        "business_member_rate_pct":     { "type": "number" },
+        "consumer_delivery_fee_range": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "type": "number" },
+            "max": { "type": "number" }
+          }
+        },
+        "surge_multiplier_max": { "type": "number" },
+        "fee_change_requires":  { "type": "string", "enum": ["member_vote", "board_approval", "coordinator"] }
+      }
+    },
+    "advisory_notice": { "type": "string", "minLength": 1 }
+  }
+}

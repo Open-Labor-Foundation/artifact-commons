@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["org_id", "schema_version", "advisory_statement", "review_items", "go_live_gate"],
+  "properties": {
+    "org_id":             { "type": "string", "minLength": 1 },
+    "schema_version":     { "type": "string" },
+    "advisory_statement": { "type": "string", "minLength": 1 },
+    "review_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "category", "discipline", "reviewer_type", "scope", "artifacts_covered", "status"],
+        "properties": {
+          "id":                { "type": "string" },
+          "category":          { "type": "string", "enum": ["legal", "financial", "insurance", "regulatory", "food_safety", "labor", "technology", "governance"] },
+          "discipline":        { "type": "string" },
+          "reviewer_type":     { "type": "string" },
+          "scope":             { "type": "string" },
+          "artifacts_covered": { "type": "array", "items": { "type": "string" } },
+          "status":            { "type": "string", "enum": ["required", "under_review", "approved"] },
+          "reviewer_name":     { "type": ["string", "null"] },
+          "review_date":       { "type": ["string", "null"] },
+          "notes":             { "type": ["string", "null"] }
+        }
+      }
+    },
+    "go_live_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requires_all_approved", "minimum_required_categories"],
+      "properties": {
+        "requires_all_approved":       { "type": "boolean" },
+        "minimum_required_categories": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

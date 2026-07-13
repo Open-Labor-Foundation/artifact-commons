@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["org_id", "schema_version", "tracks"],
+  "properties": {
+    "org_id":         { "type": "string", "minLength": 1 },
+    "schema_version": { "type": "string" },
+    "tracks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["track_id", "member_class", "track_name", "stages", "obligations_on_completion", "advisory_notice"],
+        "properties": {
+          "track_id":     { "type": "string" },
+          "member_class": { "type": "string", "enum": ["delivery_member", "business_member"] },
+          "track_name":   { "type": "string" },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["stage_id", "name", "required", "steps", "completion_criteria"],
+              "properties": {
+                "stage_id":            { "type": "string" },
+                "name":                { "type": "string" },
+                "required":            { "type": "boolean" },
+                "completion_criteria": { "type": "string" },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["step_id", "name", "type", "description", "blocking"],
+                    "properties": {
+                      "step_id":     { "type": "string" },
+                      "name":        { "type": "string" },
+                      "type":        { "type": "string", "enum": ["document", "certification", "payment", "training", "verification", "agreement", "setup"] },
+                      "description": { "type": "string" },
+                      "blocking":    { "type": "boolean" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "obligations_on_completion": { "type": "array", "items": { "type": "string" } },
+          "advisory_notice":           { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

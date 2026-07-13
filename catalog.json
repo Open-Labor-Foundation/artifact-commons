@@ -1,0 +1,77 @@
+{
+  "version": "1",
+  "generated_at": "2026-07-13",
+  "source": "Open Labor Foundation",
+  "packs": [
+    {
+      "id": "gig-cooperative",
+      "name": "Gig Worker Cooperative",
+      "version": "1.0.0",
+      "status": "available",
+      "description": "Configuration pack for platform-based gig worker delivery cooperatives. Installs service catalog, member interaction protocol, earnings distribution model, dispute resolution, onboarding tracks, and professional review gate.",
+      "author": "Open Labor Foundation",
+      "cb_min_version": "1.0.0",
+      "artifact_types": [
+        "service_catalog",
+        "member_interaction_protocol",
+        "earnings_distribution_model",
+        "dispute_resolution_protocol",
+        "onboarding_track",
+        "professional_review_manifest"
+      ],
+      "tags": ["cooperative", "gig-work", "delivery", "labor"],
+      "nav": {
+        "heading": "Cooperative",
+        "items": [
+          { "href": "/addins/gig-cooperative/service-catalog", "label": "Service Catalog" },
+          { "href": "/addins/gig-cooperative/member-protocol", "label": "How We Operate" },
+          { "href": "/addins/gig-cooperative/earnings",        "label": "Earnings Model" },
+          { "href": "/addins/gig-cooperative/disputes",        "label": "Disputes" },
+          { "href": "/addins/gig-cooperative/onboarding",      "label": "Member Onboarding" }
+        ]
+      },
+      "pages": [
+        { "route": "service-catalog", "component": "ServiceCatalogPage" },
+        { "route": "member-protocol", "component": "MemberProtocolPage" },
+        { "route": "earnings",        "component": "EarningsPage" },
+        { "route": "disputes",        "component": "DisputesPage" },
+        { "route": "onboarding",      "component": "MemberOnboardingPage" }
+      ],
+      "source_url": "https://raw.githubusercontent.com/Open-Labor-Foundation/artifact-commons/main/board-addins/gig-cooperative",
+      "readme_url": "https://raw.githubusercontent.com/Open-Labor-Foundation/artifact-commons/main/board-addins/gig-cooperative/README.md"
+    },
+    {
+      "id": "startup-launch",
+      "name": "Startup Launch",
+      "version": "1.0.0",
+      "status": "available",
+      "description": "Configuration pack for founder-stage companies. Installs venture profile, launch plan, tooling tracker, and financial policy with spend controls.",
+      "author": "Open Labor Foundation",
+      "cb_min_version": "1.0.0",
+      "artifact_types": [
+        "venture_profile",
+        "launch_plan",
+        "tooling_plan",
+        "financial_policy"
+      ],
+      "tags": ["startup", "founder", "launch", "venture"],
+      "nav": {
+        "heading": "Venture",
+        "items": [
+          { "href": "/addins/startup-launch/venture-profile",   "label": "Venture Profile" },
+          { "href": "/addins/startup-launch/launch-plan",       "label": "Launch Plan" },
+          { "href": "/addins/startup-launch/tooling",           "label": "Tooling" },
+          { "href": "/addins/startup-launch/financial-policy",  "label": "Financial Policy" }
+        ]
+      },
+      "pages": [
+        { "route": "venture-profile",  "component": "VentureProfilePage" },
+        { "route": "launch-plan",      "component": "LaunchPlanPage" },
+        { "route": "tooling",          "component": "ToolingPage" },
+        { "route": "financial-policy", "component": "FinancialPolicyPage" }
+      ],
+      "source_url": "https://raw.githubusercontent.com/Open-Labor-Foundation/artifact-commons/main/board-addins/startup-launch",
+      "readme_url": "https://raw.githubusercontent.com/Open-Labor-Foundation/artifact-commons/main/board-addins/startup-launch/README.md"
+    }
+  ]
+}

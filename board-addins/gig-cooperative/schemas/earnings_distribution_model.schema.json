@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["org_id", "schema_version", "gross_revenue_sources", "distribution_waterfall", "earnings_floor", "income_smoothing", "settlement_cadence", "surplus_distribution", "advisory_notice"],
+  "properties": {
+    "org_id":         { "type": "string", "minLength": 1 },
+    "schema_version": { "type": "string" },
+    "gross_revenue_sources": { "type": "array", "items": { "type": "string" } },
+    "distribution_waterfall": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step", "name", "recipient", "description"],
+        "properties": {
+          "step":         { "type": "integer" },
+          "name":         { "type": "string" },
+          "recipient":    { "type": "string" },
+          "rate_pct":     { "type": ["number", "null"] },
+          "fixed_amount": { "type": ["number", "null"] },
+          "description":  { "type": "string" }
+        }
+      }
+    },
+    "earnings_floor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "floor_per_hour_usd", "basis", "enforcement"],
+      "properties": {
+        "enabled":            { "type": "boolean" },
+        "floor_per_hour_usd": { "type": "number" },
+        "basis":              { "type": "string", "enum": ["active_time", "on_shift_time", "total_time"] },
+        "enforcement":        { "type": "string" }
+      }
+    },
+    "income_smoothing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled"],
+      "properties": {
+        "enabled":                     { "type": "boolean" },
+        "fund_name":                   { "type": "string" },
+        "max_weekly_per_member_usd":   { "type": ["number", "null"] },
+        "max_weeks_per_year":          { "type": ["integer", "null"] },
+        "fund_target_balance_usd":     { "type": ["number", "null"] },
+        "approval_required_above_usd": { "type": ["number", "null"] }
+      }
+    },
+    "settlement_cadence": { "type": "string", "enum": ["daily", "weekly", "biweekly"] },
+    "surplus_distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "frequency", "reserve_rate_pct", "requires_member_vote"],
+      "properties": {
+        "method":               { "type": "string", "enum": ["equal_per_member", "proportional_to_hours", "proportional_to_deliveries", "mixed"] },
+        "frequency":            { "type": "string", "enum": ["quarterly", "semi_annual", "annual"] },
+        "reserve_rate_pct":     { "type": "number" },
+        "requires_member_vote": { "type": "boolean" }
+      }
+    },
+    "advisory_notice": { "type": "string", "minLength": 1 }
+  }
+}

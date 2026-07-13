@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["org_id", "schema_version", "dispute_categories", "adjudication_authority", "evidence_requirements", "bias_monitoring", "advisory_notice"],
+  "properties": {
+    "org_id":         { "type": "string", "minLength": 1 },
+    "schema_version": { "type": "string" },
+    "dispute_categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "parties", "initial_handler", "escalation_path", "resolution_sla_hours"],
+        "properties": {
+          "id":                    { "type": "string" },
+          "name":                  { "type": "string" },
+          "parties":               { "type": "array", "items": { "type": "string" } },
+          "initial_handler":       { "type": "string" },
+          "escalation_path":       { "type": "array", "items": { "type": "string" } },
+          "resolution_sla_hours":  { "type": "integer" },
+          "examples":              { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "adjudication_authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["first_level", "appeal_level", "final_authority"],
+      "properties": {
+        "first_level":     { "type": "string" },
+        "appeal_level":    { "type": "string" },
+        "final_authority": { "type": "string" }
+      }
+    },
+    "evidence_requirements": { "type": "array", "items": { "type": "string" } },
+    "bias_monitoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "review_cadence", "reviewer"],
+      "properties": {
+        "enabled":         { "type": "boolean" },
+        "review_cadence":  { "type": "string" },
+        "reviewer":        { "type": "string" }
+      }
+    },
+    "advisory_notice": { "type": "string", "minLength": 1 }
+  }
+}

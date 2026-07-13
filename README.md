@@ -2,7 +2,7 @@
 
 A peer catalog to [labor-commons](https://github.com/Open-Labor-Foundation/labor-commons), holding not professional boundaries but previously built solutions. The same reuse principle applies one layer up: a solution built by one business isn't scoped to that business. Any other operator can use it as-is or adapt it, without needing to know the catalog exists — that responsibility sits with the platform ([commons-board](https://github.com/Open-Labor-Foundation/commons-board) / [commons-crew](https://github.com/Open-Labor-Foundation/commons-crew)), not the user.
 
-> **Status: real and load-bearing.** See [open-labor-foundation/ARCHITECTURE.md](https://github.com/Open-Labor-Foundation/open-labor-foundation/blob/main/ARCHITECTURE.md) for the full ecosystem picture. This repo holds the real board-addin content moved over from [commons-artifacts](https://github.com/Open-Labor-Foundation/commons-artifacts) — its addin-economy role moved here permanently, per that repo's own README. commons-board's `addin-registry.ts` reads this repo's `catalog.json` by default. commons-crew's `search_artifacts` action tool searches it as a governed, read-only tool — verified end to end against this exact repo. What's not built yet: a certification gate for artifacts (the model is ratified in [open-labor-foundation/GOVERNANCE.md](https://github.com/Open-Labor-Foundation/open-labor-foundation/blob/main/GOVERNANCE.md), extending labor-commons-curator's, but the gate itself doesn't exist), nothing yet calls `search_artifacts` on its own initiative before a task reaches for build capability, and in-product publishing from a running commons-board (no git required) is still a roadmap item.
+> **Status: real and load-bearing.** See [open-labor-foundation/ARCHITECTURE.md](https://github.com/Open-Labor-Foundation/open-labor-foundation/blob/main/ARCHITECTURE.md) for the full ecosystem picture. This repo holds the real board-addin content moved over from [commons-artifacts](https://github.com/Open-Labor-Foundation/commons-artifacts) — its addin-economy role moved here permanently, per that repo's own README. commons-board's `addin-registry.ts` reads this repo's `catalog.json` by default. commons-crew's `search_artifacts` action tool searches it as a governed, read-only tool — verified end to end against this exact repo. A pack can't be trusted as a real, working artifact on description alone: `scripts/validate-catalog.mjs` is the certification gate (see Certification, below), enforced in CI on every push and PR. What's not built yet: nothing calls `search_artifacts` on its own initiative before a task reaches for build capability, and in-product publishing from a running commons-board (no git required) is still a roadmap item.
 
 ## What's here
 
@@ -15,10 +15,16 @@ Two real packs migrated from commons-artifacts, both `status: "available"` with 
 
 commons-artifacts also lists several `status: "roadmap"` packs — descriptions of hypothetical future functionality with no real manifest or schema behind them yet. Those stayed in commons-artifacts rather than moving here: an artifact catalog should hold artifacts, not placeholders for ones that don't exist.
 
+## Certification
+
+`GOVERNANCE.md`'s ratified model — an independent gate a pack must pass, plus an independent review loop, the same shape as labor-commons-curator + commons-keeper for labor-commons — applied to what an artifact actually is here:
+
+- **The gate**: `scripts/validate-catalog.mjs`, run in CI on every push and PR (`.github/workflows/certification-gate.yml`). Checks each pack's `manifest.json` against the real shape commons-board's `addin-registry.ts` parses (`schemas/addin-manifest.schema.json` documents it), that every file a manifest claims (seeds, per-artifact-type schemas) actually exists, and that `catalog.json` hasn't drifted from the real manifests it's supposed to index. Caught a real bug during migration this way: `gig-cooperative`'s manifest referenced seed files under the wrong names.
+- **The independent review**: [commons-keeper](https://github.com/Open-Labor-Foundation/commons-keeper) — the same independent security-review loop that already runs against every other OLF repo — now covers `board-addins/` and `scripts/` too.
+
 ## What's not here (yet)
 
 - **Standalone deliverables** — commons-artifacts' other category (a generated deliverable, unzip and run, no board required). Checked directly: commons-artifacts has never actually had one. The category is described in that repo's README but zero were ever submitted — there's nothing real to migrate. Worth revisiting once (if) one exists; an empty category forked across two repos isn't worth the split.
-- **Certification** — an artifact shouldn't be surfaced as a trusted match on description alone. `GOVERNANCE.md` states the model this needs to extend (an independent gate + independent review loop, same shape as labor-commons-curator + commons-keeper); the gate itself doesn't exist yet.
 
 ## License
 

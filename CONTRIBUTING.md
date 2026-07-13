@@ -17,6 +17,10 @@ Each addin is a folder under `board-addins/` containing:
 
 `catalog.json` at the repo root indexes every pack (see the existing two for the exact shape).
 
+## Certification gate
+
+`node scripts/validate-catalog.mjs` runs in CI on every push and PR and has to pass: every artifact type declared in a manifest needs a matching `schemas/{type}.schema.json`, every seed file a manifest claims has to actually exist, and `catalog.json`'s entry for a pack has to match that pack's real `manifest.json` (id, name, version, artifact_types). Run it locally before opening a PR.
+
 ## License
 
 By contributing, you confirm that you have the right to contribute this content and that you agree to license it under [AGPL-3.0](LICENSE). This means anyone can use, run, and build on it — as long as they share their modifications under the same terms.

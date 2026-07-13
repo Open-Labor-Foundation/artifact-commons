@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "artifact-commons/addin-manifest",
+  "title": "AddinManifest",
+  "description": "Matches commons-board's AddinManifest type exactly (services/api/src/lib/addin-registry.ts) -- this schema is the certification gate's source of truth precisely because it's the same shape the real consumer already parses, not a separately invented one.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "name", "description", "artifact_types"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "version": { "type": "string" },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "author": { "type": "string" },
+    "cb_min_version": { "type": "string" },
+    "artifact_types": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "nav": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["heading", "items"],
+      "properties": {
+        "heading": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["href", "label"],
+            "properties": {
+              "href": { "type": "string" },
+              "label": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["route", "component"],
+        "properties": {
+          "route": { "type": "string" },
+          "component": { "type": "string" }
+        }
+      }
+    },
+    "seeds": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
